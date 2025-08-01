@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Player Profile - Kasumi</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/player.css">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">Kasumi</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#features">Features</a></li>
+                <li><a href="index.html#leaderboards">Leaderboards</a></li>
+            </ul>
+            <div class="nav-search">
+                <input type="text" id="nav-search-input" placeholder="Search players..." maxlength="16">
+                <button id="nav-search-btn" onclick="quickSearch()">🔍</button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="player-profile">
+        <div class="container">
+            <!-- Loading State -->
+            <div id="loading-player" class="loading-container">
+                <div class="loading-spinner"></div>
+                <h2>Loading Player Profile...</h2>
+            </div>
+
+            <!-- Error State -->
+            <div id="error-player" class="error-container" style="display: none;">
+                <h2>❌ Player Not Found</h2>
+                <p id="error-message">The player you're looking for doesn't exist or hasn't played on our server.</p>
+                <a href="index.html" class="btn btn-primary">← Back to Home</a>
+            </div>
+
+            <!-- Player Profile Content -->
+            <div id="player-content" class="player-content" style="display: none;">
+                <div class="player-header">
+                    <div class="player-info">
+                        <h1 id="player-name">Loading...</h1>
+                        <div class="player-stats">
+                            <div class="stat-item">
+                                <span class="stat-value" id="total-kills">0</span>
+                                <span class="stat-label">Total Kills</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="total-deaths">0</span>
+                                <span class="stat-label">Total Deaths</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="kd-ratio">0.00</span>
+                                <span class="stat-label">K/D Ratio</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="highest-elo">0</span>
+                                <span class="stat-label">Highest ELO</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="ladder-stats" class="ladder-stats">
+                    <!-- Ladder stats will be populated here -->
+                </div>
+
+                <div class="player-actions">
+                    <button onclick="copyUUID()" class="btn btn-secondary">📋 Copy UUID</button>
+                    <a href="index.html#leaderboards" class="btn btn-primary">🏆 View Leaderboards</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Connect With Us</h3>
+                    <p>Join our community on Discord and stay updated with the latest news, events, and tournaments.</p>
+                    <a href="#" style="color: #f39c12;">Discord Server</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Server Info</h3>
+                    <p>IP: Kasumi.dk</p>
+                    <p>Version: 1.8.x - 1.20.x</p>
+                    <p>Location: EU</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="index.html">Home</a></p>
+                    <p><a href="index.html#features">Features</a></p>
+                    <p><a href="index.html#leaderboards">Leaderboards</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 PracticePvP. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/player.js"></script>
+</body>
+</html>

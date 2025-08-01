@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboards - Kasumi</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/leaderboards.css">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">Kasumi</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#features">Features</a></li>
+                <li><a href="index.html#game-modes">Game Modes</a></li>
+                <li><a href="leaderboards.html" class="active">Leaderboards</a></li>
+                <li><a href="index.html#stats">Stats</a></li>
+            </ul>
+            <div class="nav-search">
+                <input type="text" id="nav-search-input" placeholder="Search players..." maxlength="16">
+                <button id="nav-search-btn" onclick="quickSearch()">🔍</button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="leaderboards-page">
+        <div class="container">
+            <div class="page-header">
+                <h1>Leaderboards</h1>
+                <p>Compete against the best PvP players and climb the ranks</p>
+            </div>
+
+            <div class="ladder-selector">
+                <div class="ladder-tabs">
+                    <button class="ladder-tab active" data-ladder="no-debuff">
+                        <div class="tab-content">
+                            <span class="tab-icon">🍯</span>
+                            <div class="tab-info">
+                                <span class="tab-name">NoDebuff</span>
+                                <span class="tab-desc">Instant Health Potions</span>
+                            </div>
+                        </div>
+                    </button>
+                    <button class="ladder-tab" data-ladder="combo">
+                        <div class="tab-content">
+                            <span class="tab-icon">⚔️</span>
+                            <div class="tab-info">
+                                <span class="tab-name">Combo</span>
+                                <span class="tab-desc">Pure Melee Combat</span>
+                            </div>
+                        </div>
+                    </button>
+                    <button class="ladder-tab" data-ladder="pot">
+                        <div class="tab-content">
+                            <span class="tab-icon">🧪</span>
+                            <div class="tab-info">
+                                <span class="tab-name">Pot PvP</span>
+                                <span class="tab-desc">Splash Potion Combat</span>
+                            </div>
+                        </div>
+                    </button>
+                    <button class="ladder-tab" data-ladder="uhc">
+                        <div class="tab-content">
+                            <span class="tab-icon">🍎</span>
+                            <div class="tab-info">
+                                <span class="tab-name">UHC</span>
+                                <span class="tab-desc">Ultra Hardcore Mode</span>
+                            </div>
+                        </div>
+                    </button>
+                    <button class="ladder-tab" data-ladder="soup">
+                        <div class="tab-content">
+                            <span class="tab-icon">🍲</span>
+                            <div class="tab-info">
+                                <span class="tab-name">Soup PvP</span>
+                                <span class="tab-desc">Mushroom Soup Healing</span>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="current-ladder-info">
+                <div class="ladder-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="total-players">0</span>
+                        <span class="stat-label">Total Players</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="active-players">0</span>
+                        <span class="stat-label">Active This Week</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="avg-elo">0</span>
+                        <span class="stat-label">Average ELO</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="leaderboard-table">
+                <h2>Rankings</h2>
+                <div class="table-container">
+                    <div class="table-header">
+                        <div class="col-rank">#</div>
+                        <div class="col-player">Player</div>
+                        <div class="col-elo">ELO Rating</div>
+                        <div class="col-wins">Wins</div>
+                        <div class="col-losses">Losses</div>
+                        <div class="col-winrate">Win Rate</div>
+                    </div>
+                    <div class="table-body" id="table-body">
+                        <div class="loading-message">
+                            <div class="loading-spinner"></div>
+                            <span>Loading rankings...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Connect With Us</h3>
+                    <p>Join our community on Discord and stay updated with the latest news, events, and tournaments.</p>
+                    <a href="#" style="color: #f39c12;">Discord Server</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Server Info</h3>
+                    <p>IP: Kasumi.dk</p>
+                    <p>Version: 1.8.x - 1.20.x</p>
+                    <p>Location: EU</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="index.html">Home</a></p>
+                    <p><a href="index.html#features">Features</a></p>
+                    <p><a href="player.html">Player Profiles</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 PracticePvP. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/leaderboards.js"></script>
+</body>
+</html>

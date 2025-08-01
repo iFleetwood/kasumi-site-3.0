@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasumi - Minecraft Server</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Kasumi</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#game-modes">Game Modes</a></li>
+                <li><a href="leaderboards.html">Leaderboards</a></li>
+                <li><a href="#stats">Stats</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <!-- Search in top right corner -->
+            <div class="nav-search">
+                <input type="text" id="nav-search-input" placeholder="Search players..." maxlength="16">
+                <button id="nav-search-btn" onclick="quickSearch()">🔍</button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Kasumi</h1>
+            <p>Master Your Combat Skills • Dominate the Arena</p>
+            <div class="server-ip" onclick="copyIP()">Kasumi.dk</div>
+            <div class="cta-buttons">
+                <a href="#" class="btn btn-primary">Join Now</a>
+                <a href="leaderboards.html" class="btn btn-secondary">View Leaderboards</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Server Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚔️</div>
+                    <h3>Practice Duels</h3>
+                    <p>Hone your PvP skills in 1v1 duels with various kits and game modes. Perfect your combos and strategies.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Ranked Matches</h3>
+                    <p>Climb the leaderboards in our competitive ranking system. Prove you're the ultimate PvP champion.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Custom Kits</h3>
+                    <p>Choose from dozens of unique PvP kits, each with different weapons, armor, and special abilities.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>FFA Arenas</h3>
+                    <p>Jump into free-for-all battles in custom-built arenas. Fast-paced action with instant respawns.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Detailed Stats</h3>
+                    <p>Track your progress with comprehensive statistics, including W/L ratios, KDR, and improvement metrics.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌟</div>
+                    <h3>24/7 Uptime</h3>
+                    <p>Our dedicated servers ensure maximum uptime with minimal lag for the best PvP experience possible.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎮</div>
+                    <h3>MLG Rush</h3>
+                    <p>Master the art of speed bridging and clutching in our intense MLG Rush game mode. Build, bridge, and destroy!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏹</div>
+                    <h3>Bow Spleef</h3>
+                    <p>Knock out blocks beneath your opponents with explosive arrows. Last player standing wins in this classic mini-game!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💎</div>
+                    <h3>Crystal PvP</h3>
+                    <p>Experience 1.9+ combat with end crystals, totems, and armor management. Master the modern PvP meta!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔥</div>
+                    <h3>Combo Practice</h3>
+                    <p>Train against AI bots to perfect your combo techniques, W-tapping, and aim. Improve your click timing!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Global Tournaments</h3>
+                    <p>Compete in weekly tournaments with cash prizes and exclusive ranks. Show the world your PvP skills!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚙️</div>
+                    <h3>Custom Cosmetics</h3>
+                    <p>Unlock particle effects, kill messages, and victory dances. Customize your style and stand out from the crowd!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game Modes Section -->
+    <section class="game-modes" id="game-modes">
+        <div class="container">
+            <h2 class="section-title">Popular Game Modes</h2>
+            <div class="modes-showcase">
+                <div class="mode-card active" data-mode="nodebuff">
+                    <div class="mode-preview">
+                        <div class="mode-icon">🍯</div>
+                        <h3>NoDebuff</h3>
+                        <p>Classic PvP with instant health potions</p>
+                    </div>
+                </div>
+                <div class="mode-card" data-mode="combo">
+                    <div class="mode-preview">
+                        <div class="mode-icon">⚔️</div>
+                        <h3>Combo</h3>
+                        <p>Pure skill-based melee combat</p>
+                    </div>
+                </div>
+                <div class="mode-card" data-mode="pot">
+                    <div class="mode-preview">
+                        <div class="mode-icon">🧪</div>
+                        <h3>Pot PvP</h3>
+                        <p>Traditional splash potion combat</p>
+                    </div>
+                </div>
+                <div class="mode-card" data-mode="soup">
+                    <div class="mode-preview">
+                        <div class="mode-icon">🍲</div>
+                        <h3>Soup PvP</h3>
+                        <p>Fast-paced mushroom soup healing</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mode-details">
+                <div class="mode-info active" id="nodebuff-info">
+                    <h4>NoDebuff Combat</h4>
+                    <p>Experience the purest form of Minecraft PvP with instant health potions, speed effects, and strength boosts. Master your inventory management and potion timing to dominate your opponents.</p>
+                    <div class="mode-stats">
+                        <span>👥 Loading...</span>
+                        <span>⏱️ Avg Match: 2.5 min</span>
+                        <span>🎯 Skill Required: High</span>
+                    </div>
+                </div>
+                <div class="mode-info" id="combo-info">
+                    <h4>Combo Combat</h4>
+                    <p>Pure skill-based melee combat focused on combo chains, hit timing, and movement. No potions, no gimmicks - just raw PvP talent and mechanical skill.</p>
+                    <div class="mode-stats">
+                        <span>👥 Loading...</span>
+                        <span>⏱️ Avg Match: 1.8 min</span>
+                        <span>🎯 Skill Required: Expert</span>
+                    </div>
+                </div>
+                <div class="mode-info" id="pot-info">
+                    <h4>Pot PvP Classic</h4>
+                    <p>Traditional splash potion combat that tests your aim and timing. Throw health potions to heal while dealing damage with your sword. A true test of multitasking skills.</p>
+                    <div class="mode-stats">
+                        <span>👥 Loading...</span>
+                        <span>⏱️ Avg Match: 3.2 min</span>
+                        <span>🎯 Skill Required: Medium</span>
+                    </div>
+                </div>
+                <div class="mode-info" id="soup-info">
+                    <h4>Soup Combat</h4>
+                    <p>Lightning-fast healing with mushroom soup! Quick reflexes and rapid clicking are essential. Perfect for players who love high-speed, action-packed battles.</p>
+                    <div class="mode-stats">
+                        <span>👥 Loading...</span>
+                        <span>⏱️ Avg Match: 1.8 min</span>
+                        <span>🎯 Skill Required: Medium</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats" id="stats">
+        <div class="container">
+            <h2 class="section-title">Server Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3 id="players">0</h3>
+                    <p>Total Players</p>
+                </div>
+                <div class="stat-item">
+                    <h3 id="matches">0</h3>
+                    <p>Matches Played</p>
+                </div>
+                <div class="stat-item">
+                    <h3 id="uptime">99.8%</h3>
+                    <p>Server Uptime</p>
+                </div>
+                <div class="stat-item">
+                    <h3 id="ping">12ms</h3>
+                    <p>Average Ping</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Connect With Us</h3>
+                    <p>Join our community on Discord and stay updated with the latest news, events, and tournaments.</p>
+                    <a href="#" style="color: #f39c12;">Discord Server</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Server Info</h3>
+                    <p>IP: Kasumi.dk</p>
+                    <p>Version: 1.8.x - 1.20.x</p>
+                    <p>Location: EU</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="#">Rules & Guidelines</a></p>
+                    <p><a href="#">Ban Appeals</a></p>
+                    <p><a href="#">Staff Applications</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Kasumi. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
